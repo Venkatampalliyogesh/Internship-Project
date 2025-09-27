@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bluestock Broker Comparison</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Optional CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #f8f8f8;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #f0f0f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .comparison-cards {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .vs {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .chart {
+            margin-top: 40px;
+        }
+        .charges-section {
+            margin-top: 40px;
+        }
+
+        .charges-section h2 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="assets/bluestock-logo.png" alt="Bluestock Logo" height="50" />
+        <h1>Broker Comparison</h1>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#">Active Clients</a></li>
+                <li><a href="#">Charges</a></li>
+                <li><a href="#">Complaints</a></li>
+                <li><a href="#">Share Holding</a></li>
+                <li><a href="#">Pros & Cons</a></li>
+                <li><a href="#">Ratings</a></li>
+                <li><a href="#">Financials</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section class="comparison-cards">
+                <div class="card">
+                    <img src="assets/angelone.png" alt="Angel One" width="50" />
+                    <h3>Angel One</h3>
+                    <p>⭐ 4.7</p>
+                    <button>Open Demat Account</button>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="card">
+                    <img src="assets/zerodha.png" alt="Zerodha" width="50" />
+                    <h3>Zerodha</h3>
+                    <p>⭐ 4.6</p>
+                    <button>Open Demat Account</button>
+                </div>
+            </section>
+
+            <section class="chart">
+                <h2>Active Clients</h2>
+                <div class="chart-container">
+                    <canvas id="clientsChart" width="380" height="220"></canvas>
+                </div>                  
+            </section>
+            <section class="charges-section">
+                <h2>Account Opening and Maintenance Charges</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Charges</th>
+                            <th>Angel One</th>
+                            <th>Zerodha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Account Opening Charges</td>
+                            <td>0</td>
+                            <td>200</td>
+                        </tr>
+                        <tr>
+                            <td>Account Maintenance Charges</td>
+                            <td>₹80 for the first year then ₹23.6/Month</td>
+                            <td>₹300 per year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            
+                <h2>Brokerage Charges</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Brokerage Charges</th>
+                            <th>Angel One</th>
+                            <th>Zerodha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Intraday</td>
+                            <td>₹20 or 0.25% (Whichever is lower)</td>
+                            <td>₹20 or 0.03% / executed order whichever is lower</td>
+                        </tr>
+                        <tr>
+                            <td>Futures</td>
+                            <td>₹20 or 0.021% (Whichever is lower)</td>
+                            <td>₹20 or 0.03% / executed order whichever is lower</td>
+                        </tr>
+                        <tr>
+                            <td>Options</td>
+                            <td>₹20 or 0.25% (Whichever is lower)</td>
+                            <td>₹20 per executed order (on turnover)</td>
+                        </tr>
+                        <tr>
+                            <td>Delivery</td>
+                            <td>Zero</td>
+                            <td>Zero</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="charges-section">
+                <h2>Brokerage Charges</h2>
+            
+                <div class="brokerage-comparison">
+                    <div class="comparison-row">
+                        <div class="broker-value">
+                            <img src="assets/angelone.png" alt="Angel One" width="24" />
+                            <span>23.6</span>
+                        </div>
+                        <div class="charge-label">Auto Square Off</div>
+                        <div class="broker-value">
+                            <img src="assets/zerodha.png" alt="Zerodha" width="24" />
+                            <span>59</span>
+                        </div>
+                    </div>
+            
+                    <div class="comparison-row">
+                        <div class="broker-value">
+                            <img src="assets/angelone.png" alt="Angel One" width="24" />
+                            <span>20</span>
+                        </div>
+                        <div class="charge-label">Call & Trade</div>
+                        <div class="broker-value">
+                            <img src="assets/zerodha.png" alt="Zerodha" width="24" />
+                            <span>50</span>
+                        </div>
+                    </div>
+            
+                    <div class="comparison-row">
+                        <div class="broker-value">
+                            <img src="assets/angelone.png" alt="Angel One" width="24" />
+                            <span>15.34</span>
+                        </div>
+                        <div class="charge-label">DP Charges</div>
+                        <div class="broker-value">
+                            <img src="assets/zerodha.png" alt="Zerodha" width="24" />
+                            <span>15.93</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="complaints-section">
+                <h2>Complaints</h2>
+                <div class="chart-centered">
+                    <canvas id="complaintsChart" width="700" height="350"></canvas>
+                </div>
+            </section>
+            <section class="shareholding-section">
+                <h2>Share Holding</h2>
+                <div class="chart-centered">
+                    <canvas id="angelOneShareholding" width="700" height="350"></canvas>
+                </div>
+                <div class="chart-centered">
+                    <canvas id="zerodhaShareholding" width="700" height="350"></canvas>
+                </div>
+            </section>                                          
+        </main>
+    </div>
+
+    <!-- JS File -->
+    <script src="main.js"></script>
+    <script src="scripts/main.js"></script>
+    <script>
+        const complaintsCtx = document.getElementById('complaintsChart').getContext('2d');
+        const complaintsChart = new Chart(complaintsCtx, {
+            type: 'line',
+            data: {
+                labels: ['2016-17', '2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24'],
+                datasets: [
+                    {
+                        label: 'Angel One',
+                        data: [250, 300, 350, 340, 310, 1500, 1400, 600],
+                        borderColor: 'orange',
+                        backgroundColor: 'rgba(255,165,0,0.2)',
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: 'orange'
+                    },
+                    {
+                        label: 'Zerodha',
+                        data: [50, 150, 300, 330, 360, 900, 850, 400],
+                        borderColor: 'steelblue',
+                        backgroundColor: 'rgba(70,130,180,0.2)',
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: 'steelblue'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Complaints'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Financial Year'
+                        }
+                    }
+                }
+            }
+        });
+    </script>  
+    <script>
+        const angelCtx = document.getElementById('angelOneShareholding').getContext('2d');
+        new Chart(angelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Promoters', 'FIIs', 'DIIs', 'Public', 'Others'],
+                datasets: [
+                    {
+                        label: 'Angel One',
+                        data: [42, 24, 10, 10, 1],
+                        backgroundColor: 'rgba(255, 165, 0, 0.7)', // Orange
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 5 }
+                    }
+                }
+            }
+        });
+
+        const zerodhaCtx = document.getElementById('zerodhaShareholding').getContext('2d');
+        new Chart(zerodhaCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Promoters', 'FIIs', 'DIIs', 'Public', 'Others'],
+                datasets: [
+                    {
+                        label: 'Zerodha',
+                        data: [30, 28, 28, 8, 1],
+                        backgroundColor: 'rgba(30, 144, 255, 0.7)', // Blue
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 5 }
+                    }
+                }
+            }
+            < h3 style="text-align:center;" > Angel One</>
+        });
+    
+    </script>  
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+
+</body>
+
+</html>
